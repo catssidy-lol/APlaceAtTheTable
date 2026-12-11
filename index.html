@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="A Place at the Table is a virtual art exhibition about civil and human rights, identity, freedom, and belonging.">
+  <title>A Place at the Table — A Virtual Art Exhibition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f3ee;
+      --ink: #20211e;
+      --muted: #77776f;
+      --line: #deddd6;
+      --accent: #bd5b3e;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --page-width: 1320px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    img { display: block; width: 100%; }
+    .wrap { width: min(var(--page-width), calc(100% - 96px)); margin-inline: auto; }
+
+    .topline {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    header {
+      position: relative;
+      z-index: 3;
+      background: var(--paper);
+    }
+    .nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .wordmark { font-size: 13px; font-weight: 700; letter-spacing: .12em; }
+    .wordmark span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 38px; }
+    .nav-links a, .nav-visit { font-size: 12px; }
+    .nav-links a { color: #585952; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-visit {
+      border: 1px solid var(--ink);
+      padding: 12px 18px;
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav-visit:hover { background: var(--ink); color: var(--paper); }
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: none;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      gap: 7.5%;
+      padding-block: 74px 84px;
+    }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: currentColor; }
+    h1 {
+      max-width: 520px;
+      margin: 22px 0 20px;
+      font-family: var(--serif);
+      font-size: clamp(56px, 7.5vw, 104px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+    .hero-copy { max-width: 400px; color: #696a63; font-size: 15px; line-height: 1.8; }
+    .hero-meta {
+      display: flex;
+      gap: 34px;
+      margin-top: 37px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .meta-label { display: block; margin-bottom: 7px; color: var(--muted); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .meta-value { font-size: 12px; }
+    .hero-art {
+      position: relative;
+      min-width: 0;
+      height: 450px;
+      background: #d3b3a0;
+    }
+    .hero-art img { height: 100%; object-fit: cover; object-position: center 47%; }
+    .image-caption {
+      position: absolute;
+      right: 0;
+      bottom: -27px;
+      color: var(--muted);
+      font-size: 10px;
+    }
+    .hero-index {
+      position: absolute;
+      left: -38px;
+      bottom: 20px;
+      color: var(--paper);
+      font-family: var(--serif);
+      font-size: 14px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+    .statement {
+      padding: 92px 0 100px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+    .statement .eyebrow { justify-content: center; }
+    .statement h2 {
+      max-width: 850px;
+      margin: 26px auto 18px;
+      font-family: var(--serif);
+      font-size: clamp(31px, 4.3vw, 55px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: 1.25;
+    }
+    .statement p { max-width: 540px; margin: auto; color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+    .works { padding: 100px 0 110px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 38px;
+    }
+    .section-heading h2 {
+      margin: 12px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 60px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+    }
+    .section-note { max-width: 250px; margin: 0 0 4px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .art-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; row-gap: 12px; }
+    .art-card { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: start; gap: 20px; min-width: 0; padding: 28px 0 32px; border-top: 1px solid var(--line); }
+    .art-number {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      color: var(--accent);
+      font-size: 10px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      margin-top: 2px;
+    }
+    .art-info { min-width: 0; width: 100%; }
+    .art-image { width: 100%; max-height: 340px; height: 260px; object-fit: contain; object-position: center; margin-bottom: 18px; padding: 12px; background: #e7e4dc; border: 1px solid var(--line); }
+    .art-details { width: 100%; }
+    .art-details summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px; cursor: pointer; list-style: none; padding: 2px 0 10px; }
+    .art-details summary::-webkit-details-marker { display: none; }
+    .art-details summary::after { content: "+"; grid-column: 2; grid-row: 1 / span 2; color: var(--accent); font-size: 17px; line-height: 1; margin-top: 4px; }
+    .art-details[open] summary::after { content: "−"; }
+    .art-title { grid-column: 1; margin: 0 0 7px; font-family: var(--serif); font-size: 21px; font-weight: 400; line-height: 1.35; }
+    .art-artist { color: var(--muted); font-size: 11px; }
+    .art-description { margin: 16px 0 0; color: #696a63; font-size: 13px; line-height: 1.75; }
+
+    .curator { background: #e9e6de; }
+    .curator-copy { display: flex; flex-direction: column; justify-content: center; max-width: 920px; margin-inline: auto; padding: 72px 40px; }
+    .curator-copy h2 {
+      margin: 17px 0;
+      font-family: var(--serif);
+      font-size: clamp(39px, 5vw, 62px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.05;
+    }
+    .curator-copy p { max-width: 760px; margin: 0; color: #696a63; font-size: 13px; line-height: 1.9; }
+    .curator-copy p + p { margin-top: 16px; }
+    .curator-signoff { margin-top: 28px !important; color: var(--ink) !important; font-family: var(--serif); font-size: 17px !important; font-style: italic; }
+
+    .press { padding: 100px 0 110px; }
+    .press-layout { display: grid; grid-template-columns: 1fr; gap: 55px; align-items: start; }
+    .press-poster { width: 100%; max-width: 760px; margin-inline: auto; }
+    .press-poster img { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: 0 16px 36px rgba(32, 33, 30, .1); }
+    .press-download { display: inline-block; margin-top: 17px; padding-bottom: 6px; border-bottom: 1px solid var(--ink); font-size: 12px; }
+    .press-release { width: 100%; max-width: 920px; margin-inline: auto; border-top: 1px solid var(--line); padding-top: 23px; }
+    .press-release h3 { margin: 15px 0 10px; font-family: var(--serif); font-size: clamp(30px, 4vw, 43px); font-weight: 400; letter-spacing: -.035em; line-height: 1.15; }
+    .press-byline { margin: 0 0 28px; color: var(--muted); font-size: 11px; }
+    .press-body p { margin: 0 0 17px; color: #55564f; font-size: 13px; line-height: 1.9; }
+
+    .visit { padding: 100px 0 105px; }
+    .visit-head { margin-bottom: 39px; }
+    .visit-head h2 {
+      margin: 13px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: 400;
+      letter-spacing: -.05em;
+    }
+    .visit-grid { display: grid; grid-template-columns: 1.1fr .9fr 1fr; border-top: 1px solid var(--line); }
+    .visit-item { padding: 24px 24px 0 0; }
+    .visit-item + .visit-item { padding-left: 24px; border-left: 1px solid var(--line); }
+    .visit-item h3 { margin: 0 0 16px; color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; }
+    .visit-item p { margin: 0; font-size: 13px; line-height: 1.9; }
+    .visit-item a { text-decoration: underline; text-decoration-color: #b7b6af; text-underline-offset: 4px; }
+    .visit-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 22px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--ink);
+      font-size: 12px;
+    }
+    footer { border-top: 1px solid var(--line); }
+    .footer-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 10px; }
+    .footer-inner a { color: var(--ink); }
+
+    @media (max-width: 800px) {
+      .wrap { width: min(100% - 48px, var(--page-width)); }
+      .hero { min-height: 0; grid-template-columns: 1fr 1fr; gap: 5%; padding-block: 60px 75px; }
+      .hero-art { height: 380px; }
+      .hero-index { left: -25px; }
+      .curator-copy { padding: 48px 36px; }
+      .press { padding: 75px 0 85px; }
+      .press-layout { gap: 45px; }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: calc(100% - 40px); }
+      .topline { min-height: 36px; font-size: 8px; }
+      .nav { height: 68px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        position: absolute;
+        top: 68px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 20px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 14px 0; border-bottom: 1px solid var(--line); }
+      .nav-links .nav-visit { margin-top: 14px; padding: 12px 14px; text-align: center; }
+      .hero { display: flex; flex-direction: column; align-items: stretch; gap: 44px; padding-block: 54px 70px; }
+      h1 { font-size: clamp(62px, 18vw, 88px); }
+      .hero-copy { font-size: 14px; }
+      .hero-meta { gap: 25px; }
+      .hero-art { height: min(112vw, 430px); margin-left: 20px; }
+      .hero-index { left: -21px; }
+      .statement { padding: 68px 0 72px; }
+      .statement h2 { font-size: 36px; }
+      .works { padding: 70px 0 75px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 12px; margin-bottom: 26px; }
+      .section-note { max-width: 330px; }
+      .art-grid { grid-template-columns: 1fr; }
+      .art-card { grid-template-columns: 32px minmax(0, 1fr); padding: 22px 0 26px; }
+      .art-image { height: 220px; }
+      .curator-copy { padding: 53px 24px 60px; }
+      .press { padding: 70px 0 75px; }
+      .press-layout { gap: 40px; }
+      .press-release h3 { font-size: 34px; }
+      .visit { padding: 72px 0 76px; }
+      .visit-grid { grid-template-columns: 1fr; }
+      .visit-item, .visit-item + .visit-item { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+      .visit-item:last-child { border-bottom: 0; }
+      .footer-inner { min-height: 90px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; padding-block: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">A virtual art exhibition · Civil and human rights</div>
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="wordmark" href="#home" aria-label="A Place at the Table home">A PLACE AT THE TABLE<span>®</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu">
+        <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M1 2h20M1 8h20M1 14h20" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#exhibition">Exhibition</a>
+        <a href="#works">Selected works</a>
+        <a href="#about">About</a>
+        <a href="#press">Press</a>
+        <a class="nav-visit" href="#visit">Explore online <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow">A virtual art exhibition</div>
+        <h1 id="hero-title">A Place<br>at the Table</h1>
+        <p class="hero-copy">An exhibition centered on civil and human rights, bringing together artists whose work speaks to identity, discrimination, resistance, freedom, and belonging.</p>
+        <div class="hero-meta">
+          <div><span class="meta-label">Format</span><span class="meta-value">Virtual exhibition</span></div>
+          <div><span class="meta-label">Featuring</span><span class="meta-value">Eight selected artists</span></div>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <span class="hero-index">01 — 08</span>
+        <img src="floral-artwork.jpg" alt="Colorful floral painting in a quiet gallery">
+        <figcaption class="image-caption">Artwork preview</figcaption>
+      </figure>
+    </section>
+
+    <section class="statement" id="exhibition">
+      <div class="wrap">
+        <div class="eyebrow">The exhibition</div>
+        <h2>Everyone deserves a place in the conversation.</h2>
+        <p>The title represents the right to be heard, respected, represented, and included in society. This exhibition creates space to acknowledge different experiences and imagine a more inclusive world.</p>
+      </div>
+    </section>
+
+    <section class="works wrap" id="works">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">A closer look</div>
+          <h2>Selected works</h2>
+        </div>
+        <p class="section-note">Eight artists explore identity, resistance, freedom, and belonging through their work.</p>
+      </div>
+      <div class="art-grid">
+        <article class="art-card art-card-featured">
+          <span class="art-number">01</span>
+          <div class="art-info">
+            <img class="art-image" src="assets/carrie-mae-weems-you-became-a-scientific-profile.jpg" alt="Carrie Mae Weems, You Became a Scientific Profile, 1995–1996">
+            <details class="art-details">
+              <summary>
+                <h3 class="art-title">From Here I Saw What Happened and I Cried</h3>
+                <span class="art-artist">Carrie Mae Weems · 1995–1996</span>
+              </summary>
+              <p class="art-description">Carrie Mae Weems is an African American multimedia artist whose work examines race, history, identity, and representation. I gave Weems a place at the table in this exhibition because of her installation <em>From Here I Saw What Happened and I Cried</em>. The series uses historical photographs of enslaved Black people and other nineteenth- and twentieth-century images of Black Americans, but Weems changes how viewers encounter those photographs by adding red coloring and text. I selected this artwork because it shows how photography has been used to stereotype, control, and dehumanize Black people. At the same time, Weems reclaims these images and gives attention to the people who were originally denied control over their own representation. Her work connects to my exhibition because it asks who has the right to tell history and who gets to define how a community is seen. I believe Weems’s artwork reminds viewers that representation is connected to human dignity, and that having a place at the table also means having the power to speak for oneself.</p>
+            </details>
+          </div>
+        </article>
+        <article class="art-card">
+          <span class="art-number">02</span>
+          <div class="art-info">
+            <img class="art-image" src="assets/shahzia-sikander-the-last-post.png" alt="Shahzia Sikander, The Last Post">
+            <details class="art-details">
+              <summary>
+                <h3 class="art-title">The Last Post</h3>
+                <span class="art-artist">Shahzia Sikander · 2010</span>
+              </summary>
+              <p class="art-description">Shahzia Sikander is a Pakistani-American contemporary artist known for combining traditional Indo-Persian miniature painting with modern forms of animation and digital media. I gave Sikander a place at the table in this exhibition because of her artwork <em>The Last Post</em>. Although the piece is influenced by miniature painting, it is a digital animation that uses ink-based imagery, movement, sound, and technology to examine the effects of British imperialism. One of the most recognizable figures in the work is a European man wearing a red waistcoat, which symbolizes the presence and influence of British colonial power in South and Southeast Asia. I selected this artwork because it shows how imperialism affected entire regions while also influencing the way history and culture are represented. Sikander’s work is important to my exhibition because it challenges the idea that colonial history belongs only to the past. I believe <em>The Last Post</em> demonstrates how artists can reclaim traditional artistic practices and use them to question political power, cultural erasure, and the unequal treatment of different communities. Through her combination of historical imagery and contemporary technology, Sikander creates a space for voices and histories that have often been controlled by more powerful nations.</p>
+            </details>
+          </div>
+        </article>
+        <article class="art-card">
+          <span class="art-number">03</span>
+          <div class="art-info">
+            <img class="art-image" src="assets/teresa-margolles-what-else-could-we-talk-about.png" alt="Teresa Margolles, What Else Could We Talk About?">
+            <details class="art-details">
+              <summary>
+                <h3 class="art-title">What Else Could We Talk About?</h3>
+                <span class="art-artist">Teresa Margolles · 2009</span>
+              </summary>
+              <p class="art-description">Teresa Margolles is a Mexican visual artist whose work challenges viewers to confront the boundaries between life and death. Her artistic practice was influenced by her experience working in a morgue in Mexico, where she witnessed the physical and emotional effects of violence. I selected Margolles because her work does not allow difficult subjects to remain distant or abstract. Instead, she brings evidence of violence into the exhibition space and asks viewers to recognize the lives behind the statistics.</p>
+              <p class="art-description">Her installation <em>What Else Could We Talk About?</em> was created in response to the violence occurring in Mexico. The title comes from the question people would ask Margolles when they wanted her to discuss something less disturbing: “Couldn’t you talk about something else?” I find the title powerful because it suggests that society often wants to avoid uncomfortable realities rather than address them. One part of the installation, <em>Sangre Recuperada</em>, consists of fabric that was used to clean sites in northern Mexico where people were murdered or buried in unmarked graves. The fabric carries the physical traces of violence that might otherwise be erased.</p>
+              <p class="art-description">I gave Margolles a place at the table because her work demands attention for people whose deaths have been ignored. <em>What Else Could We Talk About?</em> connects to my exhibition by addressing the right to safety, justice, remembrance, and accountability. The installation reminds me that looking away from violence does not make it disappear. Instead, Margolles asks viewers to remain present and consider what responsibility we have toward victims, families, and communities affected by injustice.</p>
+            </details>
+          </div>
+        </article>
+        <article class="art-card">
+          <span class="art-number">04</span>
+          <div class="art-info">
+            <img class="art-image" src="assets/jaune-quick-to-see-smith-trade.png" alt="Jaune Quick-to-See Smith, Trade (Gifts for Trading Land with White People)">
+            <details class="art-details">
+              <summary>
+                <h3 class="art-title">Trade (Gifts for Trading Land with White People)</h3>
+                <span class="art-artist">Jaune Quick-to-See Smith · 1992</span>
+              </summary>
+              <p class="art-description">Jaune Quick-to-See Smith was a Native American artist whose work was inspired by her ancestors, Indigenous traditions, and the ongoing issues affecting Native American communities. Her art often combines painting, collage, found materials, and appropriated imagery to challenge the way Native people and their histories have been represented. I selected Smith because her work directly confronts colonization, land theft, cultural appropriation, and the unequal treatment of Indigenous people.</p>
+              <p class="art-description">Her artwork <em>Trade (Gifts for Trading Land with White People)</em> uses oil paint, collage, mixed media, and objects to respond to Christopher Columbus’s arrival in North America and the consequences that followed. The piece refers to the way Indigenous land was treated as something that could be exchanged or purchased, even though it already belonged to Native communities. Smith’s use of commercial objects, historical imagery, and references to Native American life creates a sharp criticism of the belief that land and culture can be bought or traded. I chose this artwork because it challenges the simplified version of American history that often celebrates colonization while ignoring the people who were harmed by it.</p>
+              <p class="art-description">Smith’s work has a place at the table because it insists that Indigenous voices must be included in conversations about American history, land, justice, and human rights. <em>Trade</em> reminds me that the right to land, cultural identity, sovereignty, and self-representation cannot be separated from the larger struggle for equality. Her work asks viewers to reconsider who benefited from colonization and whose voices were excluded from the historical record.</p>
+            </details>
+          </div>
+        </article>
+        <article class="art-card">
+          <span class="art-number">05</span>
+          <div class="art-info">
+            <img class="art-image" src="assets/cannupa-hanska-luger-every-one.png" alt="Cannupa Hanska Luger, Every One">
+            <details class="art-details">
+              <summary>
+                <h3 class="art-title">Every One</h3>
+                <span class="art-artist">Cannupa Hanska Luger · 2018</span>
+              </summary>
+              <p class="art-description">Cannupa Hanska Luger is an award-winning Native American artist and cultural innovator who works across many different mediums, including performance, sculpture, video, and community-based projects. His work often connects Indigenous history and cultural traditions to the current hardships faced by Native American communities. I selected Luger because he shows how art can become a form of activism, remembrance, and collective healing.</p>
+              <p class="art-description">His installation <em>Every One</em> is a collaborative artwork that brings attention to missing and murdered Indigenous women, girls, and LGBTQ+ and Two-Spirit relatives. The installation is made from more than 4,000 handmade clay beads created by participants from communities across the United States and Canada. Each bead represents an individual life, transforming large and impersonal statistics into something physical and emotionally understandable. I find this aspect of the work especially powerful because it reminds viewers that every person who has disappeared or been murdered had a family, a history, and a community that continues to feel their absence.</p>
+              <p class="art-description">I gave Luger a place at the table because <em>Every One</em> shows how communities can come together to demand recognition and justice. I chose this artwork because it does not allow the victims to remain invisible or reduced to numbers. The installation connects to my exhibition by addressing the human rights to safety, protection, remembrance, and accountability. It also demonstrates that art can create space for grieving while encouraging people to take responsibility and support change.</p>
+            </details>
+          </div>
+        </article>
+        <article class="art-card">
+          <span class="art-number">06</span>
+          <div class="art-info">
+            <img class="art-image" src="assets/kerry-james-marshall-a-garden-project.png" alt="Kerry James Marshall, A Garden Project">
+            <details class="art-details">
+              <summary>
+                <h3 class="art-title">A Garden Project</h3>
+                <span class="art-artist">Kerry James Marshall · 1994–1995</span>
+              </summary>
+              <p class="art-description">Kerry James Marshall is an African American contemporary artist whose work includes drawing, painting, public projects, and installations. Much of his art is influenced by African American history, culture, and his own experiences growing up. I selected Marshall because he challenges the limited and often negative ways Black communities are represented in art and popular culture. His work reminds me that Black life should not only be shown through images of suffering, conflict, or injustice, but also through beauty, community, joy, and everyday experiences.</p>
+              <p class="art-description">Marshall’s <em>Garden Project</em> is a series of paintings that depicts scenes from low-income housing communities, including projects in Chicago and Los Angeles. Although these communities are often described only through poverty, crime, or hopelessness, Marshall presents them as places where people also experience family, friendship, creativity, and pleasure. His statement that the projects are “full of opportunities to experience pleasure” helped me understand why I wanted to include this work in my exhibition. I chose Marshall because he gives viewers a fuller and more complicated understanding of the communities he represents.</p>
+              <p class="art-description">I gave Marshall a place at the table because representation is an important part of human rights. People deserve to see themselves portrayed with dignity and complexity instead of being reduced to stereotypes. <em>Garden Project</em> connects to my exhibition by showing that equality involves more than protection from discrimination; it also involves the right to be visible, respected, and represented accurately. Marshall’s work reminds me that Black communities contain both struggle and joy, and that acknowledging their humanity means recognizing all of those experiences.</p>
+            </details>
+          </div>
+        </article>
+        <article class="art-card">
+          <span class="art-number">07</span>
+          <div class="art-info">
+            <img class="art-image" src="assets/glenn-ligon-i-am-a-man.png" alt="Glenn Ligon, Untitled (I Am a Man)">
+            <details class="art-details">
+              <summary>
+                <h3 class="art-title">“Untitled” (I Am a Man)</h3>
+                <span class="art-artist">Glenn Ligon · 1988</span>
+              </summary>
+              <p class="art-description">Glenn Ligon is an African American artist and writer whose work often examines race, cultural identity, language, and social representation. He is especially known for his text-based paintings, neon installations, and photography, many of which explore “blackness” as both a personal and collective experience. I selected Ligon because his work shows how a few words can carry an entire history of struggle, resistance, and demands for dignity.</p>
+              <p class="art-description">His artwork <em>Untitled (I Am a Man)</em> is based on the signs carried by African American sanitation workers during the 1968 Memphis sanitation strike. The workers used the statement “I AM A MAN” to demand recognition, fair treatment, and respect as human beings and laborers. Ligon transforms this powerful phrase into a painting, making the words the central image of the artwork. I chose this piece because the statement is simple, but its meaning is extremely powerful. It reflects the way Black people have historically been denied their humanity and forced to publicly demand rights that should have already been guaranteed.</p>
+              <p class="art-description">I gave Ligon a place at the table because his artwork connects directly to civil-rights history while remaining relevant today. The work reminds viewers that language can become a form of protest and that visibility can be an act of resistance. It also connects to my exhibition’s title because the words express a demand to be recognized, respected, and included in society. <em>Untitled (I Am a Man)</em> demonstrates that having a place at the table begins with having one’s humanity acknowledged.</p>
+            </details>
+          </div>
+        </article>
+        <article class="art-card">
+          <span class="art-number">08</span>
+          <div class="art-info">
+            <img class="art-image" src="assets/felix-gonzalez-torres-portrait-of-ross.png" alt="Félix González-Torres, Untitled (Portrait of Ross in L.A.)">
+            <details class="art-details">
+              <summary>
+                <h3 class="art-title">“Untitled” (Portrait of Ross in L.A.)</h3>
+                <span class="art-artist">Félix González-Torres · 1991</span>
+              </summary>
+              <p class="art-description">Félix González-Torres was a Cuban-American artist whose work explored love, loss, identity, intimacy, and the AIDS crisis. I selected him for this exhibition because his work presents queer love as meaningful, personal, and worthy of being remembered. His artwork <em>“Untitled” (Portrait of Ross in L.A.)</em> consists of a pile of candies in different colored wrappers with an ideal weight of 175 pounds, representing his partner, Ross Laycock. Visitors are invited to take pieces of candy, causing the pile to gradually disappear before it is replenished. I find this interaction meaningful because the candy represents Ross’s body, while its disappearance reflects illness, death, and the fear of losing someone we love.</p>
+              <p class="art-description">I gave González-Torres a place at the table because his work shows that human rights are not only connected to laws and political movements. They are also connected to the right to love openly, receive compassion, and have one’s life and relationships recognized. I chose this artwork because it connects personal grief to the larger AIDS crisis and the discrimination experienced by queer communities. The viewer’s participation also creates a shared experience of giving and loss, making the work feel intimate while still addressing a much larger social issue. <em>“Untitled” (Portrait of Ross in L.A.)</em> reminds me that remembering someone can become an act of resistance, especially when certain lives and relationships have historically been ignored or treated as less valuable. Through this work, González-Torres shows that dignity, love, grief, and memory are all important parts of the human-rights conversation.</p>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="curator" id="about" aria-labelledby="curator-title">
+      <div class="curator-copy">
+        <div class="eyebrow">About the exhibition</div>
+        <h2 id="curator-title">A Place at the Table</h2>
+        <p><em>A Place at the Table</em> is a virtual art exhibition centered on civil and human rights. The title represents the right to be heard, respected, represented, and included in society. Throughout history, many communities have been excluded from important conversations about equality and justice. Some people have been denied opportunities because of their race, gender, nationality, religion, class, sexuality, or political identity. This exhibition brings together artists whose work addresses discrimination, resistance, freedom, identity, memory, and belonging.</p>
+        <p>I chose the title <em>A Place at the Table</em> because a table represents conversation, community, and decision-making. To have a place at the table means that a person’s voice is considered valuable. However, many people have historically been asked to remain silent or have been represented by others instead of being allowed to speak for themselves. My exhibition asks viewers to think about who is welcomed into important conversations and who is still being left outside. I believe equality should not mean that a small number of people are allowed into spaces of power while everyone else is expected to wait. True equality requires changing the structure of the table so that everyone has the opportunity to participate.</p>
+        <p>My exhibition is about civil and human rights because these rights affect every person. Human rights are supposed to belong to everyone, yet history shows that they have often been denied based on race, gender, nationality, religion, class, sexuality, or political identity. I want this exhibition to remind viewers that rights cannot be treated as something guaranteed only for certain people. They must be protected continuously. We are living through a difficult political moment in which many communities are still fighting to be recognized, protected, and treated with dignity. For this reason, I believe it is important to continue speaking about these issues. Silence can allow injustice to continue, while art can make difficult subjects visible and encourage people to pay attention.</p>
+        <p>The artists I selected use different materials, perspectives, and histories to witness injustice, defend human dignity, and demand social change. I wanted the exhibition to include artists who do not all speak about human rights in the same way. Some address racism and historical representation, while others focus on colonialism, Indigenous rights, gender violence, migration, queer identity, or political oppression. Together, their works create a shared space where different experiences can be acknowledged without being reduced to one story.</p>
+        <p><strong>Carrie Mae Weems</strong> is an African American multimedia artist whose work examines race, history, identity, and representation. I gave Weems a place at the table in this exhibition because of her installation <em>From Here I Saw What Happened and I Cried</em>. The series uses historical photographs of enslaved Black people and other nineteenth- and twentieth-century images of Black Americans, but Weems changes how viewers encounter those photographs by adding red coloring and text. I selected this artwork because it shows how photography has been used to stereotype, control, and dehumanize Black people. At the same time, Weems reclaims these images and gives attention to the people who were originally denied control over their own representation. Her work connects to my exhibition because it asks who has the right to tell history and who gets to define how a community is seen. I believe Weems’s artwork reminds viewers that representation is connected to human dignity, and that having a place at the table also means having the power to speak for oneself.</p>
+        <p>I selected <strong>Shahzia Sikander</strong> because <em>The Last Post</em> examines the effects of colonialism and political power. I was drawn to the way she combines historical visual traditions with contemporary animation. Her work shows that colonialism is not only something that exists in the past. Its influence continues through culture, politics, borders, and the way history is remembered. I chose Sikander because she demonstrates how artists can challenge dominant historical narratives while using their own cultural background and artistic language. Her work adds an international perspective to the exhibition and reminds viewers that human-rights struggles are connected across countries and generations.</p>
+        <p>I selected <strong>Teresa Margolles</strong> because her work forces viewers to confront violence that is often ignored. <em>What Else Could We Talk About?</em> addresses the pain and loss connected to violence in Mexico. I chose this work because it does not allow viewers to look away comfortably. Instead, it asks them to consider what it means to live in a society where people can become victims of violence and then be forgotten. Margolles’s work makes absence visible. I believe her piece contributes to my exhibition by showing that human rights include the right to safety, justice, remembrance, and accountability.</p>
+        <p>I selected <strong>Jaune Quick-to-See Smith</strong> because her work challenges colonialism, cultural appropriation, and the taking of Indigenous land. In <em>Trade (Gifts for Trading Land with White People)</em>, I see a direct challenge to the way Native American identity and culture have been treated as objects that can be collected, sold, or misunderstood. I selected Smith because her work combines anger, history, criticism, and visual symbolism. Her piece reminds me that human rights are connected to land, culture, sovereignty, and the right of Indigenous communities to control their own stories. She adds an important perspective to the exhibition by addressing injustices that have been repeated and overlooked for generations.</p>
+        <p>I selected <strong>Cannupa Hanska Luger</strong> because <em>Every One</em> focuses on missing and murdered Indigenous women, girls, and queer and trans relatives. I was moved by the way the artwork turns statistics into individual lives. Instead of allowing the victims to remain anonymous numbers, the work emphasizes that each person mattered. I chose Luger because the artwork is also collaborative, showing how communities can work together to remember, mourn, and demand change. This piece connects strongly to my theme because it represents the right to be protected, remembered, and taken seriously.</p>
+        <p>I selected <strong>Kerry James Marshall</strong> because his <em>Garden Project</em> paintings place Black life at the center of spaces that are often ignored or misunderstood. I chose Marshall because his work does not only focus on suffering. He also presents Black communities as complex, beautiful, creative, and deserving of care. His paintings challenge the absence of Black people from traditional art history and from idealized images of American life. I believe his work adds balance to the exhibition because it demonstrates that representation itself can be a form of resistance. To be seen fully, rather than through stereotypes, is an important part of human dignity.</p>
+        <p>I selected <strong>Glenn Ligon</strong> because <em>Untitled (I Am a Man)</em> connects civil-rights history with the continuing struggle for recognition and equality. The statement is simple, but it carries enormous emotional and political weight. I chose Ligon because the work emphasizes how something as basic as being recognized as fully human has been denied to Black people. The artwork also connects individual identity to collective protest. It reminds viewers that language can become a demand, a declaration, and a form of resistance. Ligon’s work supports my exhibition by showing the power of claiming one’s identity in a society that has tried to define people through prejudice.</p>
+        <p>Finally, I selected <strong>Félix González-Torres</strong> because <em>Untitled (Portrait of Ross in L.A.)</em> presents human rights through love, loss, intimacy, and memory. I chose this work because it reminds viewers that political issues are also personal. The artwork represents a relationship that deserves to be recognized and remembered, especially within the context of the AIDS crisis and the discrimination experienced by queer communities. I am interested in how the artwork changes through the participation of viewers. By taking a piece of candy, viewers become part of the work’s cycle of giving, loss, and renewal. González-Torres’s piece adds the idea that the right to love, grieve, and be remembered is also a human right.</p>
+        <p>Together, these artists create a conversation about who is allowed to speak, who is represented, who is remembered, and who is protected. <em>A Place at the Table</em> does not suggest that one artwork can solve injustice. Instead, it creates an opportunity for viewers to listen to experiences that are often ignored. I hope visitors leave the exhibition thinking about their own place within conversations about equality and responsibility. The table is not complete until everyone has the opportunity to sit, speak, be heard, and participate.</p>
+      </div>
+    </section>
+
+    <section class="press wrap" id="press" aria-labelledby="press-title">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">Poster &amp; press release</div>
+          <h2 id="press-title">Press</h2>
+        </div>
+        <p class="section-note">Exhibition poster and announcement for A Place at the Table.</p>
+      </div>
+      <div class="press-layout">
+        <div class="press-poster">
+          <a href="poster.svg" target="_blank" rel="noreferrer" aria-label="Open the A Place at the Table poster">
+            <img src="poster.svg?v=7" alt="A Place at the Table poster with one empty chair, a floral centerpiece, and all eight participating artists">
+          </a>
+          <a class="press-download" href="poster.svg" download>Download the poster ↗</a>
+        </div>
+        <article class="press-release" aria-labelledby="release-title">
+          <div class="eyebrow">Press release</div>
+          <h3 id="release-title">A Place at the Table</h3>
+          <p class="press-byline">A virtual exhibition curated by Cassidy Moore</p>
+          <div class="press-body">
+            <p>A Place at the Table is a virtual art exhibition curated by Cassidy Moore that considers civil and human rights through the work of eight artists. Taking the table as both a literal gathering place and a metaphor for public life, the exhibition asks who is invited to speak, whose accounts are treated as credible, and who remains outside the frame. Its title names a simple but unfinished proposition: a place at the table means the possibility of being heard, respected, represented, and included—not only present.</p>
+            <p>Across different media and histories, the selected works bring questions of identity, power, memory, land, citizenship, and grief into a shared conversation. Rather than present rights as an abstract or settled ideal, the exhibition attends to the ways rights are lived and contested. The works register exclusion and its consequences, while also making visible acts of resistance, self-representation, care, and collective imagination. In this context, looking becomes an active encounter: viewers are asked to consider what they know, what they have not been asked to see, and how public narratives are made.</p>
+            <p>The exhibition includes Carrie Mae Weems’s “From Here I Saw What Happened and I Cried” (1995–1996); Shahzia Sikander’s “The Last Post” (2010); Teresa Margolles’s “What Else Could We Talk About?” (2009); Jaune Quick-to-See Smith’s “Trade (Gifts for Trading Land with White People)” (1992); Cannupa Hanska Luger’s “Every One” (2018); Kerry James Marshall’s “A Garden Project” (1994–1995); Glenn Ligon’s “Untitled” (I Am a Man) (1988); and Félix González-Torres’s “Untitled” (Portrait of Ross in L.A.) (1991).</p>
+            <p>Together, these works do not collapse distinct histories into a single account. Instead, their juxtaposition makes room for difference and insists that no one perspective can stand in for all others. The artists use image, gesture, and material to bear witness, challenge the conditions that diminish human dignity, and propose other forms of relation. The table in the exhibition’s visual language is therefore not a symbol of easy consensus. It is a site of negotiation: a place where people encounter one another, where histories may disagree, and where participation must be continually made possible.</p>
+            <p>Presented online, A Place at the Table extends this space beyond the walls of a gallery. Visitors can approach the works from different locations and at their own pace, returning to details and questions that may resist immediate resolution. The digital format is not a substitute for shared public life; it is an invitation into it. By bringing these artists together in a virtual exhibition, Moore asks viewers to consider how inclusion is practiced—through listening, attention, representation, and the willingness to make room for voices too often excluded from decisions about equality and justice.</p>
+            <p>At a moment when public debate is shaped by polarization and unequal access to visibility, the exhibition treats conversation as a civic responsibility. Speaking about rights does not resolve their denial, but silence can make exclusion harder to recognize and contest. A Place at the Table proposes that an inclusive society is measured not by the presence of a few at a table, but by whether everyone can take part in shaping the terms of the conversation. The exhibition leaves viewers with an open question: what does it mean to make room for another person, and what responsibilities begin once that place is offered?</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="visit wrap" id="visit">
+      <div class="visit-head">
+        <div class="eyebrow">Come spend a while</div>
+        <h2>Explore online</h2>
+      </div>
+      <div class="visit-grid">
+        <div class="visit-item">
+          <h3>Open to everyone</h3>
+          <p>This virtual exhibition can be experienced wherever you are. Take your time with each work and make space for the perspectives it brings forward.</p>
+        </div>
+        <div class="visit-item">
+          <h3>Eight artists</h3>
+          <p>Explore eight distinct perspectives on civil rights, human dignity, freedom, and belonging.</p>
+        </div>
+        <div class="visit-item">
+          <h3>Join the conversation</h3>
+          <p>Consider whose voices are heard, who is missing from the table, and how you can help create a more inclusive world.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner wrap">
+      <span>A Place at the Table · Virtual exhibition</span>
+      <span>Everyone deserves to be heard.</span>
+      <a href="poster.svg" target="_blank" rel="noreferrer">View exhibition poster ↗</a>
+    </div>
+  </footer>
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#nav-links");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+      menu.classList.toggle("is-open", !isOpen);
+    });
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+        menu.classList.remove("is-open");
+      });
+    });
+  </script>
+</body>
+</html>
